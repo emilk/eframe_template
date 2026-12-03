@@ -16,9 +16,7 @@
         devShells.default = mkShell rec {
           buildInputs = [
             # Rust
-            (rust-bin.stable.latest.default.override {
-              targets = [ "wasm32-unknown-unknown" ];
-            })
+            (rust-bin.fromRustupToolchainFile ./rust-toolchain)
             trunk
 
             # misc. libraries
